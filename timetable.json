@@ -1,0 +1,298 @@
+{
+ "version": 1798400340,
+ "effective": "2026-12-28",
+ "title": "2nd Semester Timetable",
+ "newSemester": true,
+ "timetables": {
+  "Batch 1": [
+   {
+    "day": 1,
+    "name": "ADC",
+    "start": "09:00",
+    "end": "09:55"
+   },
+   {
+    "day": 1,
+    "name": "CS",
+    "start": "09:55",
+    "end": "10:50"
+   },
+   {
+    "day": 1,
+    "name": "ADC Lab",
+    "start": "10:50",
+    "end": "12:40",
+    "lab": true
+   },
+   {
+    "day": 2,
+    "name": "EMTL",
+    "start": "10:50",
+    "end": "11:45"
+   },
+   {
+    "day": 2,
+    "name": "ADC",
+    "start": "11:45",
+    "end": "12:40"
+   },
+   {
+    "day": 2,
+    "name": "CS",
+    "start": "13:30",
+    "end": "14:25"
+   },
+   {
+    "day": 2,
+    "name": "PP",
+    "start": "14:25",
+    "end": "15:20"
+   },
+   {
+    "day": 3,
+    "name": "LDIC",
+    "start": "09:00",
+    "end": "09:55"
+   },
+   {
+    "day": 3,
+    "name": "EMTL",
+    "start": "09:55",
+    "end": "10:50"
+   },
+   {
+    "day": 3,
+    "name": "PTSP",
+    "start": "10:50",
+    "end": "11:45"
+   },
+   {
+    "day": 3,
+    "name": "CS",
+    "start": "11:45",
+    "end": "12:40"
+   },
+   {
+    "day": 3,
+    "name": "MS Lab",
+    "start": "13:30",
+    "end": "15:20",
+    "lab": true
+   },
+   {
+    "day": 4,
+    "name": "LDIC Lab",
+    "start": "09:00",
+    "end": "10:50",
+    "lab": true
+   },
+   {
+    "day": 4,
+    "name": "EMTL",
+    "start": "10:50",
+    "end": "11:45"
+   },
+   {
+    "day": 4,
+    "name": "PTSP",
+    "start": "11:45",
+    "end": "12:40"
+   },
+   {
+    "day": 4,
+    "name": "PP",
+    "start": "13:30",
+    "end": "14:25"
+   },
+   {
+    "day": 5,
+    "name": "PP Lab",
+    "start": "09:00",
+    "end": "10:50",
+    "lab": true
+   },
+   {
+    "day": 5,
+    "name": "ADC",
+    "start": "10:50",
+    "end": "11:45"
+   },
+   {
+    "day": 5,
+    "name": "LDIC",
+    "start": "11:45",
+    "end": "12:40"
+   },
+   {
+    "day": 6,
+    "name": "PP",
+    "start": "09:00",
+    "end": "09:55"
+   },
+   {
+    "day": 6,
+    "name": "LDIC",
+    "start": "09:55",
+    "end": "10:50"
+   },
+   {
+    "day": 6,
+    "name": "SD Lab",
+    "start": "10:50",
+    "end": "12:40",
+    "lab": true
+   },
+   {
+    "day": 6,
+    "name": "PTSP",
+    "start": "13:30",
+    "end": "14:25"
+   }
+  ],
+  "Batch 2": [
+   {
+    "day": 1,
+    "name": "ADC",
+    "start": "09:00",
+    "end": "09:55"
+   },
+   {
+    "day": 1,
+    "name": "CS",
+    "start": "09:55",
+    "end": "10:50"
+   },
+   {
+    "day": 1,
+    "name": "SD Lab",
+    "start": "10:50",
+    "end": "12:40",
+    "lab": true
+   },
+   {
+    "day": 2,
+    "name": "EMTL",
+    "start": "10:50",
+    "end": "11:45"
+   },
+   {
+    "day": 2,
+    "name": "ADC",
+    "start": "11:45",
+    "end": "12:40"
+   },
+   {
+    "day": 2,
+    "name": "CS",
+    "start": "13:30",
+    "end": "14:25"
+   },
+   {
+    "day": 2,
+    "name": "PP",
+    "start": "14:25",
+    "end": "15:20"
+   },
+   {
+    "day": 3,
+    "name": "LDIC",
+    "start": "09:00",
+    "end": "09:55"
+   },
+   {
+    "day": 3,
+    "name": "EMTL",
+    "start": "09:55",
+    "end": "10:50"
+   },
+   {
+    "day": 3,
+    "name": "PTSP",
+    "start": "10:50",
+    "end": "11:45"
+   },
+   {
+    "day": 3,
+    "name": "CS",
+    "start": "11:45",
+    "end": "12:40"
+   },
+   {
+    "day": 3,
+    "name": "PP Lab",
+    "start": "13:30",
+    "end": "15:20",
+    "lab": true
+   },
+   {
+    "day": 4,
+    "name": "ADC Lab",
+    "start": "09:00",
+    "end": "10:50",
+    "lab": true
+   },
+   {
+    "day": 4,
+    "name": "EMTL",
+    "start": "10:50",
+    "end": "11:45"
+   },
+   {
+    "day": 4,
+    "name": "PTSP",
+    "start": "11:45",
+    "end": "12:40"
+   },
+   {
+    "day": 4,
+    "name": "PP",
+    "start": "13:30",
+    "end": "14:25"
+   },
+   {
+    "day": 5,
+    "name": "LDIC Lab",
+    "start": "09:00",
+    "end": "10:50",
+    "lab": true
+   },
+   {
+    "day": 5,
+    "name": "ADC",
+    "start": "10:50",
+    "end": "11:45"
+   },
+   {
+    "day": 5,
+    "name": "LDIC",
+    "start": "11:45",
+    "end": "12:40"
+   },
+   {
+    "day": 6,
+    "name": "PP",
+    "start": "09:00",
+    "end": "09:55"
+   },
+   {
+    "day": 6,
+    "name": "LDIC",
+    "start": "09:55",
+    "end": "10:50"
+   },
+   {
+    "day": 6,
+    "name": "MS Lab",
+    "start": "10:50",
+    "end": "12:40",
+    "lab": true
+   },
+   {
+    "day": 6,
+    "name": "PTSP",
+    "start": "13:30",
+    "end": "14:25"
+   }
+  ]
+ }
+}
