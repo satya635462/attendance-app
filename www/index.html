@@ -97,7 +97,7 @@ function home(){var c=calc(),w=warnCard(c),p=c.pct.toFixed(1).split("."),col=c.h
   h+='<div class="card"><div class="row"><div><div class="name">'+esc(s.name)+'</div><div class="t">'+s.start+' to '+s.end+(s.lab?', lab (counts as 2)':'')+'</div></div></div><div class="seg" style="margin-top:10px">'+
   ['p:Attended','a:Missed','x:Cancelled'].map(function(o){var q=o.split(":");return'<button class="b '+q[0]+(v===q[0]?' on':'')+'" onclick="mark(\''+s.id+'\',\''+q[0]+'\')">'+q[1]+'</button>'}).join("")+'</div></div>'});
  if(FA()&&window.FB)h+='<div class="card" style="margin-top:24px">'+(user?'<div class="name">'+esc(user.email||user.displayName||"Signed in")+'</div><div class="t">'+esc(syncMsg||"Sync on")+'</div><button class="b" style="margin-top:10px" onclick="signOut()">Sign out</button>':'<div class="name">Sync across devices</div><div class="t">Sign in to keep your timetable and attendance on every phone.</div><button class="b main" style="margin-top:10px" onclick="signIn()">Sign in with Google</button>')+'</div>';
- if(nat())h+='<p class="note" style="text-align:center;margin-top:24px">Build '+curBuild+'</p>';
+ if(nat())h+='<p class="note" style="text-align:center;margin-top:24px" onclick="tapB()">Build '+curBuild+'</p>';
  return h}
 function tt(){var h='<h2>Timetable</h2><div class="chips">'+ORDER.map(function(d){return'<button class="chip'+(d===ttDay?' on':'')+'" onclick="ttDay='+d+';render()">'+DAYS[d]+'</button>'}).join("")+'</div>';
  if(S.ttFrom&&S.ttFrom>today())h+='<p class="note">Your new timetable starts on '+esc(fmtD(S.ttFrom))+'. Until then Today still shows your old classes.</p>';
@@ -108,7 +108,7 @@ function tt(){var h='<h2>Timetable</h2><div class="chips">'+ORDER.map(function(d
  '<div class="grid"><div><label for="s">Starts</label><input id="s" type="time" value="09:00"></div><div><label for="e">Ends</label><input id="e" type="time" value="10:00"></div></div>'+
  '<label class="row" style="justify-content:flex-start;color:var(--ink);font-size:1rem;margin-top:14px"><input id="lab" type="checkbox" style="width:22px;height:22px;min-height:0"> <span>Lab session (counts as 2 hours)</span></label><button class="b main" style="margin-top:14px" onclick="addSlot()">Add class</button></div>'+
  '<p class="note">You get the attendance question when a class ends.</p>'+
- '<details class="card"><summary class="name" style="cursor:pointer">Share this timetable with others</summary><p class="note">For the app owner. Builds the file that other users receive as an update prompt.</p><label for="xe">Starts on</label><input id="xe" type="date" value="'+(S.ttFrom||today())+'"><label for="xb">Batch name</label><input id="xb" value="'+esc(S.batch||"All")+'"><label for="xt">Title</label><input id="xt" placeholder="e.g. Semester 2 timetable"><button class="b main" style="margin-top:12px" onclick="exportTT()">Copy timetable file</button></details>';
+ (OWN?'<details class="card"><summary class="name" style="cursor:pointer">Share this timetable with others</summary><p class="note">For the app owner. Builds the file that other users receive as an update prompt.</p><label for="xe">Starts on</label><input id="xe" type="date" value="'+(S.ttFrom||today())+'"><label for="xb">Batch name</label><input id="xb" value="'+esc(S.batch||"All")+'"><label for="xt">Title</label><input id="xt" placeholder="e.g. Semester 2 timetable"><label class="row" style="justify-content:flex-start;color:var(--ink);font-size:1rem;margin-top:12px"><input id="xn" type="checkbox" checked style="width:22px;height:22px;min-height:0"> <span>New semester: reset everyone\u2019s attendance to zero</span></label><button class="b main" style="margin-top:12px" onclick="exportTT()">Copy timetable file</button></details>':'');
  return h}
 function addSlot(){var n=document.getElementById("n").value.trim(),s=document.getElementById("s").value,e=document.getElementById("e").value;
  if(!n||!s||!e||e<=s){alert("Enter a subject and an end time after the start time.");return}
@@ -154,7 +154,7 @@ function graph(){var all=series(),cut=addDays(today(),-30),pts=G.all?all:all.fil
 var offer=null,offerB="";
 function okT(x){return typeof x==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x)}
 function cleanTT(j){if(!j||typeof j!=="object"||!(+j.version>0)||!j.timetables||typeof j.timetables!=="object")return null;
- var o={version:+j.version,effective:/^\d{4}-\d\d-\d\d$/.test(j.effective||"")?j.effective:"",title:String(j.title||"").slice(0,80),timetables:{}};
+ var o={version:+j.version,effective:/^\d{4}-\d\d-\d\d$/.test(j.effective||"")?j.effective:"",title:String(j.title||"").slice(0,80),newSemester:j.newSemester===true,timetables:{}};
  Object.keys(j.timetables).slice(0,12).forEach(function(k){var L=j.timetables[k];if(!Array.isArray(L))return;
   var c=L.slice(0,200).filter(function(x){return x&&typeof x.day==="number"&&x.day%1===0&&x.day>=0&&x.day<=6&&typeof x.name==="string"&&x.name.trim()&&okT(x.start)&&okT(x.end)&&x.end>x.start}).map(function(x){return{day:x.day,name:x.name.trim().slice(0,60),start:x.start,end:x.end,lab:x.lab===true}});
   if(c.length)o.timetables[String(k).slice(0,30)]=c});
@@ -162,17 +162,23 @@ function cleanTT(j){if(!j||typeof j!=="object"||!(+j.version>0)||!j.timetables||
 function checkTT(){if(!nat())return;fetch("https://raw.githubusercontent.com/"+REPO+"/HEAD/timetable.json?t="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(j){var o=cleanTT(j);if(!o||o.version<=(+S.ttVer||0))return;offer=o;var ks=Object.keys(o.timetables);offerB=ks.indexOf(S.batch)>=0?S.batch:ks[0];if(view==="home")render()}).catch(function(){})}
 function offerCard(){if(!offer||offer.version<=(+S.ttVer||0))return"";var o=offer,ks=Object.keys(o.timetables),
  sel=ks.length>1?'<label for="ob">Your batch</label><select id="ob" onchange="offerB=this.value">'+ks.map(function(k){return'<option'+(k===offerB?' selected':'')+'>'+esc(k)+'</option>'}).join("")+'</select>':'';
- return'<div class="card ask"><div class="name">New timetable available</div><div class="t">'+esc(o.title)+(o.effective?' Starts '+esc(fmtD(o.effective))+'.':'')+'</div>'+sel+'<p class="note" style="margin:8px 0 0">Updating replaces your current timetable. Your marks and percentage stay as they are.</p><div class="seg" style="margin-top:10px"><button class="b main" style="width:auto;flex:1" onclick="applyTT()">Update my timetable</button><button class="b" onclick="offer=null;render()">Later</button></div></div>'}
+ return'<div class="card ask"><div class="name">New timetable available</div><div class="t">'+esc(o.title)+(o.effective?' Starts '+esc(fmtD(o.effective))+'.':'')+'</div>'+sel+''+(o.newSemester?'<p class="note" style="margin:8px 0 0;color:var(--bad)">This starts a new semester. Your attendance resets to zero. Your result so far is saved under Past semesters in the Report tab.</p>':'<p class="note" style="margin:8px 0 0">Updating replaces your current timetable. Your marks and percentage stay as they are.</p>')+'<div class="seg" style="margin-top:10px"><button class="b main" style="width:auto;flex:1" onclick="applyTT()">'+(o.newSemester?'Start new semester':'Update my timetable')+'</button><button class="b" onclick="offer=null;render()">Later</button></div></div>'}
 function applyTT(){var o=offer;if(!o)return;if(o.version<=(+S.ttVer||0)){offer=null;render();return}
  var L=o.timetables[offerB]||o.timetables[Object.keys(o.timetables)[0]],eff=o.effective||today(),prev=addDays(eff,-1);
- S.slots=S.slots.filter(function(s){return!(s.from&&s.from>prev)});
- S.slots.forEach(function(s){if(!s.until||s.until>prev)s.until=prev});
+ if(o.newSemester){if(!confirm("Start the new semester? Your attendance will reset to zero. Your result so far is saved under Past semesters in the Report tab."))return;
+  var c0=calc();if(c0.h>0)S.sems=(S.sems||[]).concat([{t:S.semTitle||"",end:today(),h:c0.h,a:c0.a}]).slice(-20);
+  S.marks={};S.mw={};S.base={held:0,att:0,upto:""};S.notified={};S.slots=[];S.semTitle=o.title}
+ else{S.slots=S.slots.filter(function(s){return!(s.from&&s.from>prev)});
+  S.slots.forEach(function(s){if(!s.until||s.until>prev)s.until=prev})}
  L.forEach(function(x,i){S.slots.push({id:"t"+o.version+"_"+i,day:x.day,name:x.name,start:x.start,end:x.end,lab:x.lab,from:eff})});
  S.ttVer=o.version;S.ttFrom=eff;S.batch=offerB;offer=null;lastSig="";
- inbox={t:"Timetable updated",b:L.length+" classes a week, from "+fmtD(eff)};save();render()}
+ inbox={t:o.newSemester?"New semester started":"Timetable updated",b:L.length+" classes a week, from "+fmtD(eff)};save();render()}
+function pastSems(){var L=S.sems||[];if(!L.length)return"";return'<h2>Past semesters</h2><div class="card">'+L.slice().reverse().map(function(x){return'<div class="row"><span>'+esc(x.t||"Semester")+' <span class="t">ended '+esc(fmtD(x.end))+'</span></span><span><b>'+(x.h?(x.a/x.h*100).toFixed(1):"0.0")+'%</b> <span class="t">'+x.a+' of '+x.h+'</span></span></div>'}).join("")+'</div>'}
+var OWN=false,tapN=0,tapT=0;try{OWN=localStorage.getItem("att_owner")==="1"}catch(e){}
+function tapB(){var n=Date.now();tapN=n-tapT<1500?tapN+1:1;tapT=n;if(tapN>=5){tapN=0;OWN=!OWN;try{localStorage.setItem("att_owner",OWN?"1":"0")}catch(e){}alert(OWN?"Owner tools are on.":"Owner tools are off.");render()}}
 function exportTT(){var L=S.slots.filter(function(s){return!s.until}).sort(function(a,b){return a.day-b.day||(a.start<b.start?-1:1)}).map(function(s){var o={day:s.day,name:s.name,start:s.start,end:s.end};if(s.lab)o.lab=true;return o});
  if(!L.length){alert("Add classes first.");return}
- var b=(document.getElementById("xb").value||"All").trim()||"All",f={version:Math.floor(Date.now()/1000),effective:document.getElementById("xe").value||today(),title:document.getElementById("xt").value.trim(),timetables:{}};f.timetables[b]=L;
+ var b=(document.getElementById("xb").value||"All").trim()||"All",f={version:Math.floor(Date.now()/1000),effective:document.getElementById("xe").value||today(),title:document.getElementById("xt").value.trim(),timetables:{}};if(document.getElementById("xn").checked)f.newSemester=true;f.timetables[b]=L;
  var txt=JSON.stringify(f,null,1);
  try{navigator.clipboard.writeText(txt).then(function(){alert("Copied. Paste it into timetable.json on GitHub.")},function(){prompt("Copy this",txt)})}catch(e){prompt("Copy this",txt)}}
 function rep(){var c=calc();
@@ -182,7 +188,7 @@ function rep(){var c=calc();
  '<label for="ru">Report covers classes up to</label><input id="ru" type="date" value="'+(S.base.upto||"")+'">'+
  '<label for="rt">Target attendance (%)</label><input id="rt" type="number" min="1" max="100" inputmode="numeric" value="'+S.target+'">'+
  '<p class="verdict" id="pv"></p><button class="b main" onclick="saveRep()">Save report</button></div>'+
- '<p class="note">Now showing '+c.a+' of '+c.h+' ('+c.pct.toFixed(1)+'%).</p>'}
+ '<p class="note">Now showing '+c.a+' of '+c.h+' ('+c.pct.toFixed(1)+'%).</p>'+pastSems()}
 function prev(){var h=+document.getElementById("rh").value,a=+document.getElementById("ra").value,el=document.getElementById("pv");
  el.textContent=h?(a>h?"Attended can’t be more than held.":"Report alone: "+(a/h*100).toFixed(1)+"%"):""}
 function saveRep(){var h=+document.getElementById("rh").value,a=+document.getElementById("ra").value;
